@@ -317,9 +317,10 @@ public sealed class KafkaIntegrationTests(KafkaFixture fixture)
         var failure = await Record.ExceptionAsync(() => ConsumerRunner.RunAsync(names.Route, transport, inbox.Store, handler, cts.Token));
         Assert.NotNull(failure);
 
+        await CreateTopicsAsync(names.Hospital);
         var replay = new CountingHandler(_ => Task.FromException(new PermanentMessageException("stop")));
         await using var dlqTransport = CreateTransport(names.Route.ConsumerName + "-replay");
-        var replayRoute = names.Route with { Hospital = names.DeadLetter, ConsumerName = names.Route.ConsumerName + "-replay" };
+        var replayRoute = names.Route with { ConsumerName = names.Route.ConsumerName + "-replay" };
         await using var replayInbox = CreateInbox();
         await RunUntilAsync(dlqTransport, replayInbox.Store, replayRoute, replay, () => replay.Calls == 1, TimeSpan.FromSeconds(60));
         Assert.Equal(1, replay.Attempts.Single());
@@ -367,7 +368,19 @@ public sealed class SqsIntegrationTests(LocalStackFixture fixture)
         await using var inbox = CreateInbox();
         var id = NewId();
         await new MessagePublisher(transport, names.Route).PublishAsync("order", id);
-        await RunUntilAsync(transport, inbox.Store, names.Route, handler, () => handler.Calls >= 2, TimeSpan.FromSeconds(30));
+        var processor = new MessageProcessor<string>(names.Route, transport, inbox.Store, handler);
+        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        var running = transport.ConsumeMainAsync(names.Route, processor.ProcessAsync, cts.Token);
+        try
+        {
+            await AsyncWait.Until(() => handler.Calls >= 2, TimeSpan.FromSeconds(25));
+        }
+        finally
+        {
+            await cts.CancelAsync();
+            try { await running; }
+            catch (OperationCanceledException) { }
+        }
         Assert.All(handler.Attempts, attempt => Assert.Equal(1, attempt));
         Assert.All(handler.Ids, item => Assert.Equal(id, item));
     }
