@@ -1,10 +1,13 @@
 # HRD.Messaging
 
+[![CI](https://github.com/FabricioDinizBH/HRD.Messaging/actions/workflows/ci.yml/badge.svg)](https://github.com/FabricioDinizBH/HRD.Messaging/actions/workflows/ci.yml)
+[![MIT license](https://img.shields.io/github/license/FabricioDinizBH/HRD.Messaging)](LICENSE)
+
 HRD.Messaging is an open-source messaging library for .NET 10 and is under active development. Applications publish and consume through one envelope, one handler contract, and one inbox. RabbitMQ, Apache Kafka, and Amazon SQS keep their own acknowledgement, delay, and recovery behavior. Amazon SNS is a fan-out publisher into an SQS main queue.
 
-**Version 0.1.0** is the initial source release. It is the current development version, and the packages are not on NuGet.org. Build them from this repository. GitHub Actions can also attach the generated packages to a successful workflow run. Delivery is at-least-once when the broker is durable and every replica that consumes a route shares the inbox. Exactly-once processing is not part of this design.
+**Version 0.1.0** is the initial source release. It is the current development version, and the packages are not on NuGet.org. Build them from this repository. GitHub Actions attaches the generated packages to a successful workflow run. Delivery is at-least-once when the broker is durable and every replica that consumes a route shares the inbox. Exactly-once processing is not part of this design.
 
-Badges for the workflow and the MIT license will be added here after the public repository URL is confirmed. No coverage badge is published, because coverage depends on the broker suites and those suites have not yet completed on a GitHub-hosted runner.
+There is no coverage badge. Coverage depends on the broker suites, and those results belong in the workflow artifacts.
 
 ## Architecture
 
@@ -225,7 +228,7 @@ On 16 December 2026, with SDK 10.0.401 and Docker absent from the authoring mach
 - `HRD.Messaging.Aws`
 - `HRD.Messaging.Inbox.Sqlite`
 
-Each package includes this README and the MIT `LICENSE`. The test project and the sample worker are not packed. The CI workflow uploads the packages as build artifacts. It does not push them to NuGet.org, and this repository does not configure automatic package publishing.
+Each package includes this README and the MIT `LICENSE`, and records `https://github.com/FabricioDinizBH/HRD.Messaging` as the repository URL. The test project and the sample worker are not packed. The CI workflow uploads the packages as build artifacts. It does not push them to NuGet.org, and this repository does not configure automatic package publishing.
 
 ## Project status
 
