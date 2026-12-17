@@ -216,7 +216,14 @@ Unit tests cover success, transient and permanent failure, the attempt before th
 
 Integration tests use Testcontainers for RabbitMQ 4, Apache Kafka, and LocalStack (SQS and SNS). On a machine where `docker info` fails, those tests are skipped and their fixtures do not start containers. In GitHub Actions, `GITHUB_ACTIONS` is set, Docker is required, and a skipped test fails the workflow. The workflow runs on pushes and pull requests to `main`, and it can be started manually.
 
-On 16 December 2026, with SDK 10.0.401 and Docker absent from the authoring machine, the local run was 43 passed, 0 failed, and 13 skipped (6 RabbitMQ, 3 Kafka, 4 SQS/SNS). Line coverage of the five libraries on that run was 40.6% (367 of 904 lines) and branch coverage was 38.6% (156 of 404 branches): Core 83.9%, SQLite inbox 92.8%, RabbitMQ 4.0%, Kafka 1.2%, AWS 3.4%. Those provider numbers move only after the broker suites execute. `dotnet list package --vulnerable --include-transitive` reported no known vulnerable packages on that date.
+On a machine without Docker the broker tests are skipped. The GitHub-hosted run on 17 December 2026, commit `b1a5ea6`, is the executed result:
+
+| Suite | Passed | Failed | Skipped |
+|---|---|---|---|
+| Unit | 43 | 0 | 0 |
+| Integration (RabbitMQ 6, Kafka 3, SQS/SNS 4) | 13 | 0 | 0 |
+
+Unit-test line coverage was 40.6% (367 of 904). Integration-test line coverage was 54.9% (496 of 904): Core 37.4% in that slice, SQLite inbox 88.0%, RabbitMQ 62.7%, Kafka 70.9%, AWS 50.3%. The two reports are separate because the runs use different filters. `dotnet list package --vulnerable --include-transitive` reported no known vulnerable packages.
 
 ## NuGet packages
 
@@ -238,8 +245,8 @@ Each package includes this README and the MIT `LICENSE`, and records `https://gi
 | License | MIT |
 | NuGet.org | Not published |
 | Local unit tests | Passing on the authoring machine |
-| Broker integration tests | Implemented; executed in CI; skipped locally when Docker is absent |
-| Stable GitHub release | Not created. It waits until the integration tests pass in CI |
+| Broker integration tests | Passed in CI: 13 passed, 0 failed, 0 skipped |
+| Stable GitHub release | Not created. Version 0.1.0 remains an active-development release |
 
 Known limitations are in the delivery table above. Planned work is in [docs/ROADMAP.md](docs/ROADMAP.md). Broker setup is in [docs/PROVISIONING.md](docs/PROVISIONING.md). Contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md). Vulnerability reports are in [SECURITY.md](SECURITY.md). The change history is in [CHANGELOG.md](CHANGELOG.md).
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-HRD.Messaging 0.1.0 is an open-source project under active development. It builds, packs, and passes its unit tests on .NET 10. Broker integration tests are part of the suite. Locally they run when Docker is available and are skipped when it is not. GitHub Actions requires Docker and fails the build if those tests are skipped or fail. A successful CI run is still required before a stable GitHub release or a NuGet.org publication.
+HRD.Messaging 0.1.0 is an open-source project under active development. It builds and packs on .NET 10. Unit tests and the RabbitMQ, Kafka, and LocalStack integration tests pass in GitHub Actions. Locally the broker tests run when Docker is available and are skipped when it is not. The workflow fails if Docker is missing or a broker test is skipped. Packages are still not published to NuGet.org, and there is no stable GitHub release.
 
 ## Done in 0.1.0
 
