@@ -1,0 +1,60 @@
+# Build
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.log
+
+# NuGet
+artifacts/
+*.nupkg
+*.snupkg
+*.nuspec
+!Directory.Build.props
+project.lock.json
+packages/
+
+# Tests and coverage
+TestResults/
+coverage/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.xml
+*.cobertura.xml
+
+# Local data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+# *.sqlite also matches the Inbox.Sqlite project directory on a
+# case-insensitive filesystem. Keep its source, and keep build output ignored.
+!src/HRD.Messaging.Inbox.Sqlite/
+!src/HRD.Messaging.Inbox.Sqlite/**
+src/HRD.Messaging.Inbox.Sqlite/[Bb]in/
+src/HRD.Messaging.Inbox.Sqlite/[Oo]bj/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+*.pfx
+*.p12
+*.key
+*.pem
+
+# IDE and OS
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+.DS_Store
+Thumbs.db

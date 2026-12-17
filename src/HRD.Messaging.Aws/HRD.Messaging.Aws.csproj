@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>Amazon SQS transport and SNS fan-out publisher for HRD.Messaging. Standard queues, delayed retry, and visibility renewal.</Description>
+    <PackageTags>messaging;aws;sqs;sns</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../HRD.Messaging.Core/HRD.Messaging.Core.csproj" />
+    <PackageReference Include="AWSSDK.SQS" Version="4.1.100" />
+    <PackageReference Include="AWSSDK.SimpleNotificationService" Version="4.1.100" />
+  </ItemGroup>
+</Project>

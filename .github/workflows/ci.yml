@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install the .NET SDK from global.json
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Verify Docker
+        run: docker info
+
+      - name: Restore NuGet dependencies
+        run: dotnet restore HRD.Messaging.slnx
+
+      - name: Check dependencies for known vulnerabilities
+        run: dotnet list HRD.Messaging.slnx package --vulnerable --include-transitive
+
+      - name: Build
+        run: dotnet build HRD.Messaging.slnx -c Release --no-restore
+
+      - name: Unit tests and coverage
+        run: dotnet test HRD.Messaging.slnx -c Release --no-build --filter "Category!=Integration" --logger "trx;LogFileName=unit.trx" --collect:"XPlat Code Coverage" --results-directory TestResults/unit --settings tests/HRD.Messaging.Tests/coverage.runsettings
+
+      - name: Integration tests and coverage
+        run: dotnet test HRD.Messaging.slnx -c Release --no-build --filter "Category=Integration" --logger "trx;LogFileName=integration.trx" --collect:"XPlat Code Coverage" --results-directory TestResults/integration --settings tests/HRD.Messaging.Tests/coverage.runsettings
+
+      - name: Fail if a required test was skipped
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t results < <(find TestResults -type f -name '*.trx' | sort)
+          if [ "${#results[@]}" -lt 2 ]; then
+            echo "Expected unit and integration TRX results."
+            exit 1
+          fi
+          if grep -E 'outcome="NotExecuted"' "${results[@]}"; then
+            echo "A test was skipped. Broker integration tests must run when CI has Docker."
+            exit 1
+          fi
+          integration="TestResults/integration/integration.trx"
+          for suite in RabbitMqIntegrationTests KafkaIntegrationTests SqsIntegrationTests; do
+            if ! grep -q "$suite" "$integration"; then
+              echo "Required suite $suite did not run."
+              exit 1
+            fi
+          done
+
+      - name: Pack NuGet and symbol packages
+        run: dotnet pack HRD.Messaging.slnx -c Release --no-build -o artifacts
+
+      - name: Upload test results, coverage, and packages
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-artifacts
+          if-no-files-found: error
+          path: |
+            TestResults/**
+            artifacts/*

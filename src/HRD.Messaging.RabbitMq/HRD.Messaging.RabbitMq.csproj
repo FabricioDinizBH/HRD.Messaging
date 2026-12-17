@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>RabbitMQ transport for HRD.Messaging. Publisher confirms, manual acknowledgement, and broker-managed retry queues.</Description>
+    <PackageTags>messaging;rabbitmq;amqp</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../HRD.Messaging.Core/HRD.Messaging.Core.csproj" />
+    <PackageReference Include="RabbitMQ.Client" Version="7.3.1" />
+  </ItemGroup>
+</Project>

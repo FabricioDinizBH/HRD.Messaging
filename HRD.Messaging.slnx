@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="samples/Worker/Worker.csproj" />
+  <Project Path="src/HRD.Messaging.Aws/HRD.Messaging.Aws.csproj" />
+  <Project Path="src/HRD.Messaging.Core/HRD.Messaging.Core.csproj" />
+  <Project Path="src/HRD.Messaging.Inbox.Sqlite/HRD.Messaging.Inbox.Sqlite.csproj" />
+  <Project Path="src/HRD.Messaging.Kafka/HRD.Messaging.Kafka.csproj" />
+  <Project Path="src/HRD.Messaging.RabbitMq/HRD.Messaging.RabbitMq.csproj" />
+  <Project Path="tests/HRD.Messaging.Tests/HRD.Messaging.Tests.csproj" />
+</Solution>

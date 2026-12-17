@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>Apache Kafka transport for HRD.Messaging. Idempotent publishing, manual commits, and a partition-aware retry pump.</Description>
+    <PackageTags>messaging;kafka</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../HRD.Messaging.Core/HRD.Messaging.Core.csproj" />
+    <PackageReference Include="Confluent.Kafka" Version="2.16.0" />
+  </ItemGroup>
+</Project>

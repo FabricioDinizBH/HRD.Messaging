@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>SQLite inbox for HRD.Messaging. Atomic claims for a single host. Not a multi-replica lease service.</Description>
+    <PackageTags>messaging;sqlite;inbox;idempotency</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../HRD.Messaging.Core/HRD.Messaging.Core.csproj" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+  </ItemGroup>
+</Project>
